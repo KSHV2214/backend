@@ -1,0 +1,41 @@
+# Testing Command Reference
+
+1. Activate virtual environment (PowerShell)
+   Command: .\.venv\Scripts\Activate.ps1
+   Purpose: Ensures python, pip, pytest and coverage come from the project-specific interpreter.
+
+2. Verify Python version
+   Command: python --version
+   Purpose: Confirms the interpreter matches the supported release (3.11/3.12).
+
+3. Install/update dependencies
+   Command: python -m pip install -r requirements.txt
+   Purpose: Installs FastAPI, SQLAlchemy, Pytest, Coverage.py, Mockito, etc.
+
+4. Run doctests (documentation-based tests)
+   Command: python -m doctest -v tests/test_cliente_doctest.py
+   Purpose: Validates the inline examples defined in the doctest module.
+
+5. Run unittest suite (repository layer)
+   Command: python -m unittest discover -s tests -p "test_*_unittest.py"
+   Purpose: Executes the classic unittest-based cases under tests/.
+
+6. Run full pytest suite (services, fixtures, mockito)
+   Command: python -m pytest -q
+   Purpose: Executes every pytest test, including mockito-based ones with shared fixtures.
+
+7. Run only the mockito-focused tests
+   Command: python -m pytest tests/test_cliente_service_mockito.py -q
+   Purpose: Limits execution to the Mockito interaction tests when debugging those scenarios.
+
+8. Run pytest with coverage instrumentation
+   Command: coverage run -m pytest
+   Purpose: Instruments the entire pytest run to measure code coverage defined in .coveragerc.
+
+9. Show coverage summary
+   Command: coverage report -m
+   Purpose: Displays statement coverage with missing lines for each module.
+
+10. Generate HTML coverage report (optional)
+    Command: coverage html
+    Purpose: Writes detailed HTML reports into htmlcov/ for visual inspection.
